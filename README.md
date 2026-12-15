@@ -1,6 +1,6 @@
-# Sistema de riego automático IoT (ESP32 + MQTT + SQLite + Streamlit)
+# Sistema de riego automático IoT 
 
-Proyecto final de IoT. Una ESP32 mide la humedad de la tierra, riega con una mini bomba cuando está seca, publica los datos por MQTT, un servicio los guarda en SQLite, un panel Streamlit muestra el histórico y se envían alertas a un canal de mensajería (Discord, ntfy u otros).
+Proyecto final de IoT. Una ESP32 mide la humedad de la tierra, riega con una mini bomba cuando está seca, publica los datos por MQTT, un servicio los guarda en SQLite, un panel Streamlit muestra el histórico y se envían alertas a un canal de mensajería (Discord u otros).
 
 > **Historia del Proyecto** (qué es, problema, usuarios, alcance): [docs/historia_del_proyecto.md](docs/historia_del_proyecto.md)
 
@@ -34,7 +34,7 @@ data/         Base de datos SQLite (se genera sola, no se sube)
 ```
 
 ## Hardware usado
-ESP32 NodeMCU-32S, sensor capacitivo de humedad v1.2, driver L9110S (canal B), mini bomba DC sumergible, protoboard, LED verde con resistencia de 220 Ω, interruptor deslizante y cables dupont.
+ESP32 NodeMCU-32S, sensor capacitivo de humedad v1.2, driver L9110S (canal B, mini bomba DC sumergible, protoboard, LED verde con resistencia de 220 Ω, interruptor deslizante y cables dupont.
 
 | Conexión | Pin |
 |---|---|
