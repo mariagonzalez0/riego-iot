@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" font-family="Arial, Helvetica, sans-serif">
+  <rect width="900" height="560" fill="#ffffff"/>
+  <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#111">Diagrama de conexiones - Riego automatico con ESP32</text>
+
+  <!-- ESP32 -->
+  <rect x="340" y="60" width="180" height="400" rx="8" fill="#eef2f7" stroke="#222" stroke-width="2"/>
+  <text x="430" y="85" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">ESP32 NodeMCU-32S</text>
+  <text x="430" y="104" text-anchor="middle" font-size="11" fill="#444">(USB-C: alimentacion 5 V)</text>
+
+  <!-- ESP32 left pins -->
+  <g font-size="12" fill="#111">
+    <text x="350" y="134">3V3</text>
+    <text x="350" y="174">GND</text>
+    <text x="350" y="214">P34</text>
+    <text x="350" y="284">P33</text>
+    <text x="350" y="334">GND</text>
+  </g>
+  <!-- ESP32 right pins -->
+  <g font-size="12" fill="#111" text-anchor="end">
+    <text x="510" y="134">P26</text>
+    <text x="510" y="174">P27</text>
+    <text x="510" y="214">GND</text>
+    <text x="510" y="424">5V</text>
+  </g>
+
+  <!-- SENSOR -->
+  <rect x="40" y="105" width="150" height="125" rx="6" fill="#f7f7f0" stroke="#222" stroke-width="2"/>
+  <text x="115" y="127" text-anchor="middle" font-size="13" font-weight="bold" fill="#111">Sensor humedad</text>
+  <text x="115" y="143" text-anchor="middle" font-size="11" fill="#444">capacitivo v1.2</text>
+  <g font-size="12" fill="#111" text-anchor="end">
+    <text x="180" y="170">VCC</text>
+    <text x="180" y="190">GND</text>
+    <text x="180" y="210">AOUT</text>
+  </g>
+  <line x1="190" y1="166" x2="340" y2="130" stroke="#d62828" stroke-width="2.5"/>
+  <line x1="190" y1="186" x2="340" y2="170" stroke="#111" stroke-width="2.5"/>
+  <line x1="190" y1="206" x2="340" y2="210" stroke="#e0a800" stroke-width="2.5"/>
+
+  <!-- LED branch -->
+  <text x="40" y="250" font-size="13" font-weight="bold" fill="#111">LED indicador (bomba ON)</text>
+  <line x1="340" y1="280" x2="240" y2="280" stroke="#2a9d8f" stroke-width="2.5"/>
+  <rect x="175" y="268" width="65" height="24" fill="#fff" stroke="#222" stroke-width="2"/>
+  <text x="207" y="285" text-anchor="middle" font-size="11" fill="#111">220 Ω</text>
+  <line x1="175" y1="280" x2="125" y2="280" stroke="#2a9d8f" stroke-width="2.5"/>
+  <circle cx="105" cy="280" r="20" fill="#cdeccb" stroke="#222" stroke-width="2"/>
+  <text x="105" y="284" text-anchor="middle" font-size="10" fill="#111">LED</text>
+  <text x="105" y="318" text-anchor="middle" font-size="10" fill="#444">verde</text>
+  <line x1="105" y1="300" x2="105" y2="330" stroke="#111" stroke-width="2.5"/>
+  <line x1="105" y1="330" x2="340" y2="330" stroke="#111" stroke-width="2.5"/>
+
+  <!-- L9110S -->
+  <rect x="640" y="105" width="190" height="190" rx="6" fill="#e6f0ff" stroke="#222" stroke-width="2"/>
+  <text x="735" y="127" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">Driver L9110S</text>
+  <g font-size="12" fill="#111">
+    <text x="650" y="134">B-1A</text>
+    <text x="650" y="174">B-2A</text>
+    <text x="650" y="214">GND</text>
+    <text x="650" y="254">VCC</text>
+  </g>
+  <line x1="520" y1="130" x2="640" y2="130" stroke="#2a9d8f" stroke-width="2.5"/>
+  <line x1="520" y1="170" x2="640" y2="170" stroke="#2a9d8f" stroke-width="2.5"/>
+  <line x1="520" y1="210" x2="640" y2="210" stroke="#111" stroke-width="2.5"/>
+
+  <!-- 5V through switch to VCC -->
+  <line x1="520" y1="420" x2="560" y2="420" stroke="#d62828" stroke-width="2.5"/>
+  <rect x="560" y="404" width="70" height="32" rx="4" fill="#fff" stroke="#222" stroke-width="2"/>
+  <text x="595" y="424" text-anchor="middle" font-size="11" fill="#111">Interruptor</text>
+  <line x1="630" y1="420" x2="615" y2="420" stroke="#d62828" stroke-width="2.5"/>
+  <line x1="630" y1="420" x2="630" y2="250" stroke="#d62828" stroke-width="2.5"/>
+  <line x1="630" y1="250" x2="640" y2="250" stroke="#d62828" stroke-width="2.5"/>
+
+  <!-- Motor B terminal -> pump -->
+  <text x="735" y="288" text-anchor="middle" font-size="11" fill="#444">Borne MOTOR B</text>
+  <line x1="715" y1="295" x2="715" y2="360" stroke="#d62828" stroke-width="3"/>
+  <line x1="755" y1="295" x2="755" y2="360" stroke="#111" stroke-width="3"/>
+  <rect x="670" y="360" width="130" height="55" rx="8" fill="#fff6e0" stroke="#222" stroke-width="2"/>
+  <text x="735" y="385" text-anchor="middle" font-size="13" font-weight="bold" fill="#111">Bomba DC</text>
+  <text x="735" y="402" text-anchor="middle" font-size="11" fill="#444">sumergible</text>
+  <text x="705" y="352" font-size="10" fill="#d62828" text-anchor="end">rojo +</text>
+  <text x="765" y="352" font-size="10" fill="#111">negro −</text>
+
+  <!-- Notes -->
+  <rect x="40" y="480" width="820" height="62" rx="6" fill="#f5f5f5" stroke="#bbb"/>
+  <g font-size="11.5" fill="#222">
+    <text x="55" y="500">• Los tres GND (sensor, LED y L9110S) se unen al GND del ESP32 (tierra comun). El sensor se alimenta a 3V3, no a 5V.</text>
+    <text x="55" y="518">• El pin 5V alimenta el VCC del L9110S solo a traves del interruptor. La bomba NO se conecta a ningun GPIO ni a la protoboard.</text>
+    <text x="55" y="536">• Colores: rojo = positivo, negro = GND, amarillo = senal analogica, verde azulado = senales digitales.</text>
+  </g>
+</svg>

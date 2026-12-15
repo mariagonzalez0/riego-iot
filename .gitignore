@@ -1,0 +1,10 @@
+.env
+firmware/include/secrets.h
+firmware/.pio/
+.pio/
+.venv/
+__pycache__/
+*.pyc
+data/*.db
+data/*.db-wal
+data/*.db-shm
