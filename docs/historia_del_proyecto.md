@@ -8,7 +8,7 @@ Las plantas se pierden por exceso o por falta de agua, y a veces nadie las revis
 
 ## Quiénes son los usuarios
 - Personas con plantas de interior o de balcón que quieren cuidarlas sin estar pendientes.
-- Quien administra el sistema, que consulta el panel y recibe las alertas en su celular (Discord).
+- Quien administra el sistema, que consulta el panel y recibe las alertas en su celular o pc (Discord).
 
 ## Alcance y límites
 **Incluye:** un sensor de humedad del suelo, una bomba controlada por la ESP32, comunicación MQTT, almacenamiento en SQLite, panel con gráfico histórico, riego manual desde el panel y alerta por Discord.
@@ -20,4 +20,4 @@ Las plantas se pierden por exceso o por falta de agua, y a veces nadie las revis
 2. **Actúa:** si la humedad baja del 30 %, la ESP32 enciende la bomba durante unos segundos, con una pausa mínima entre riegos para no encharcar.
 3. **Registra:** cada lectura y cada cambio de estado de la bomba viajan por MQTT y se guardan en SQLite.
 4. **Muestra:** el panel lee la base de datos y presenta el histórico, el estado actual y las alertas.
-5. **Avisa:** si la humedad cae del 25 %, llega una notificación a Discord en su celular.
+5. **Avisa:** si la humedad cae del 25 %, llega una notificación a Discord en su celular o pc.
