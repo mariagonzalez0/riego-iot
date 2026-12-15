@@ -21,7 +21,7 @@ flowchart LR
 
 Ruta base: **ESP32 → broker MQTT → servicio de almacenamiento → base de datos → panel**.
 
-Diagrama de conexiones eléctricas: [docs/diagrama_conexiones.svg](docs/diagrama_conexiones.svg)
+Diagrama de conexiones eléctricas: ![Conexiones](docs/diagrama_conexion.png)
 
 ## Estructura del repositorio
 
