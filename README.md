@@ -34,7 +34,7 @@ data/         Base de datos SQLite (se genera sola, no se sube)
 ```
 
 ## Hardware usado
-ESP32 NodeMCU-32S, sensor capacitivo de humedad v1.2, driver L9110S (canal B, mini bomba DC sumergible, protoboard, LED verde con resistencia de 220 Ω, interruptor deslizante y cables dupont.
+ESP32 NodeMCU-32S, sensor capacitivo de humedad v1.2, driver L9110S, mini bomba DC sumergible, protoboard, LED verde con resistencia de 220 Ω, interruptor deslizante y cables dupont.
 
 | Conexión | Pin |
 |---|---|
@@ -54,6 +54,9 @@ ESP32 NodeMCU-32S, sensor capacitivo de humedad v1.2, driver L9110S (canal B, mi
 | `riego/esp32-01/cmd` | panel → ESP32 | `regar` o `detener` (texto) | — |
 
 La ESP32 publica la humedad cada 5 s y la bomba solo cuando cambia de estado. El timestamp lo añade el servidor al guardar.
+
+### Broker Mosquitto recibiendo datos del ESP32
+![Broker](docs/broker_mosquitto.png)
 
 ## Base de datos (SQLite)
 
@@ -90,6 +93,7 @@ El servicio envía la alerta por **todos los canales que tengan datos en `.env`*
 2. Crea un servidor propio (botón **+** → *Crear el mío*). En un canal de texto: ⚙ **Editar canal → Integraciones → Webhooks → Nuevo webhook → Copiar URL del webhook**.
 3. Pega la URL en `.env`: `DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...`
 4. Activa las notificaciones del servidor en el celular.
+![Alerta](docs/alertas_discord.png)
 
 **Opción B: ntfy (notificación push, sin cuenta)**
 1. Instala la app **ntfy** (Android / iOS) y pulsa **+** para suscribirte a un tema con un nombre único, por ejemplo `riego-tunombre-7f3k`.
@@ -106,6 +110,7 @@ En dos terminales distintas, desde la raíz del repositorio:
 python servidor/almacenamiento.py
 streamlit run panel/app.py
 ```
+![Almacenamiento](docs/servidor_almacenamiento.png)
 
 ### 5. Firmware de la ESP32
 1. Copia `firmware/include/secrets.h.example` a `firmware/include/secrets.h` y escribe tu WiFi y la IP del computador.
@@ -115,10 +120,10 @@ streamlit run panel/app.py
 La ESP32 y el computador deben estar en la **misma red WiFi**. Algunas redes (universidades, WiFi de invitados) aíslan a los dispositivos entre sí y bloquean la conexión; si pasa, usa el hotspot de un celular.
 
 ## Prueba de la solución
-1. Con el sensor en tierra seca (o al aire) la humedad baja del 30 %: la bomba se enciende unos segundos y el LED verde se ilumina.
+1. Con el sensor en tierra seca o al aire la humedad baja del 30 %: la bomba se enciende unos segundos y el LED verde se ilumina.
 2. El panel muestra el dato, el histórico y el evento de la bomba.
-3. Si la humedad baja del 25 %, llega la alerta a tu canal (guarda la captura como evidencia).
-4. El botón **Regar ahora** del panel envía `regar` a `riego/esp32-01/cmd` y la bomba se activa.
+3. Si la humedad baja del 25 %, llega la alerta a tu canal.
+4. El botón **Regar ahora** del panel envía `regar` a `riego/esp32-01/cmd` y la bomba se activa. ![Botón](docs/control_bomba.png)
 
 ## Seguridad y credenciales
 Ninguna credencial está en el repositorio: la WiFi va en `firmware/include/secrets.h` y los datos de los canales de alerta en `.env`, ambos ignorados por git. Se incluyen `.env.example` y `secrets.h.example` como plantillas. El broker local permite conexiones anónimas y solo debe usarse en una red de confianza.
@@ -127,7 +132,4 @@ Ninguna credencial está en el repositorio: la WiFi va en `firmware/include/secr
 
 | Integrante | Aportes |
 |---|---|
-| _Nombre 1_ | _Ej.: montaje del circuito y diagrama de conexiones_ |
-| _Nombre 2_ | _Ej.: firmware de la ESP32 y calibración del sensor_ |
-| _Nombre 3_ | _Ej.: broker, servicio de almacenamiento y alertas_ |
-| _Nombre 4_ | _Ej.: panel Streamlit y documentación_ |
+| _María A. González A._ | _Todo el proyecto completo._ |
