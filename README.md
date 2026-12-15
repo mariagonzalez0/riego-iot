@@ -55,8 +55,7 @@ ESP32 NodeMCU-32S, sensor capacitivo de humedad v1.2, driver L9110S, mini bomba 
 
 La ESP32 publica la humedad cada 5 s y la bomba solo cuando cambia de estado. El timestamp lo añade el servidor al guardar.
 
-### Broker Mosquitto recibiendo datos del ESP32
-![Broker](docs/broker_mosquitto.png)
+### Broker Mosquitto recibiendo datos del ESP32 ![Broker](docs/broker_mosquitto.png)
 
 ## Base de datos (SQLite)
 
@@ -92,8 +91,7 @@ El servicio envía la alerta por **todos los canales que tengan datos en `.env`*
 1. Instala Discord en el celular y en el PC y crea una cuenta gratuita.
 2. Crea un servidor propio (botón **+** → *Crear el mío*). En un canal de texto: ⚙ **Editar canal → Integraciones → Webhooks → Nuevo webhook → Copiar URL del webhook**.
 3. Pega la URL en `.env`: `DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...`
-4. Activa las notificaciones del servidor en el celular.
-![Alerta](docs/alertas_discord.png)
+4. Activa las notificaciones del servidor en el celular. ![Alerta](docs/alertas_discord.png)
 
 **Opción B: ntfy (notificación push, sin cuenta)**
 1. Instala la app **ntfy** (Android / iOS) y pulsa **+** para suscribirte a un tema con un nombre único, por ejemplo `riego-tunombre-7f3k`.
