@@ -119,8 +119,8 @@ La ESP32 y el computador deben estar en la **misma red WiFi**. Algunas redes (un
 
 ## Prueba de la solución
 1. Con el sensor en tierra seca o al aire la humedad baja del 30 %: la bomba se enciende unos segundos y el LED verde se ilumina.
-2. El panel muestra el dato, el histórico y el evento de la bomba.
-3. Si la humedad baja del 25 %, llega la alerta a tu canal.
+2. El panel muestra el dato, el histórico y el evento de la bomba. ![Panel](docs/panel_datos.png)
+3. Si la humedad baja del 25 %, llega la alerta a tu canal. ![Alertas](docs/panel_datos2.png)
 4. El botón **Regar ahora** del panel envía `regar` a `riego/esp32-01/cmd` y la bomba se activa. ![Botón](docs/control_bomba.png)
 
 ## Seguridad y credenciales
