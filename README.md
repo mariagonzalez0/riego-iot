@@ -89,7 +89,7 @@ El servicio envía la alerta por **todos los canales que tengan datos en `.env`*
 
 **Opción A: Discord (webhook)**
 1. Instala Discord en el celular y en el PC y crea una cuenta gratuita.
-2. Crea un servidor propio (botón **+** → *Crear el mío*). En un canal de texto: ⚙ **Editar canal → Integraciones → Webhooks → Nuevo webhook → Copiar URL del webhook**.
+2. Crea un servidor propio (botón **+** → *Crear el mío*). En un canal de texto: **Editar canal → Integraciones → Webhooks → Nuevo webhook → Copiar URL del webhook**.
 3. Pega la URL en `.env`: `DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...`
 4. Activa las notificaciones del servidor en el celular. ![Alerta](docs/alertas_discord.png)
 
